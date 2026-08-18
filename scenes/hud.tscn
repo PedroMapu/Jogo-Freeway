@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dlvwkfi8i08sr"]
+
+[ext_resource type="Script" uid="uid://d1r1l3fflok5a" path="res://hud.gd" id="1_oo0fn"]
+[ext_resource type="FontFile" uid="uid://c5p0t0fea8m4m" path="res://PressStart2P-Regular.ttf" id="2_5ysmq"]
+
+[node name="HUD" type="CanvasLayer" unique_id=552918280]
+script = ExtResource("1_oo0fn")
+
+[node name="Placar" type="Label" parent="." unique_id=1913011918]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mensagem" type="Label" parent="." unique_id=1346122260]
+offset_left = 390.0
+offset_top = 170.0
+offset_right = 890.0
+offset_bottom = 270.0
+theme_override_fonts/font = ExtResource("2_5ysmq")
+text = "Player Ganhou !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstrucaoMenu" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 380.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "M: VOLTAR AO MENU"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1224860198]
+offset_left = 490.0
+offset_top = 300.0
+offset_right = 790.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("2_5ysmq")
+theme_override_font_sizes/font_size = 32
+text = "Reiniciar"
+icon_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

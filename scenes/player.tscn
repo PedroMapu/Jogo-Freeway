@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dml6v55xhvqgn"]
+
+[ext_resource type="Script" uid="uid://byatthj7n3s0" path="res://scenes/player.gd" id="1_fjrip"]
+[ext_resource type="Texture2D" uid="uid://bl18pccb4wexe" path="res://galinha/baixo/sprite_0.png" id="1_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://k6ymj1j7sit" path="res://galinha/baixo/sprite_1.png" id="2_fjrip"]
+[ext_resource type="Texture2D" uid="uid://cdp5p3vxone40" path="res://galinha/baixo/sprite_2.png" id="3_smehm"]
+[ext_resource type="Texture2D" uid="uid://t64m84pjh3fg" path="res://galinha/cima/sprite_0.png" id="4_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://v2xfanvy7ysa" path="res://galinha/cima/sprite_1.png" id="5_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://bayv1ngqj2g1x" path="res://galinha/cima/sprite_2.png" id="6_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://cmgc1eaech7ia" path="res://sons/colide.wav" id="7_colide"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2xxps"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fjrip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_smehm")
+}],
+"loop": 1,
+"name": &"baixo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ur7pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y4r1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_d2wvv")
+}],
+"loop": 1,
+"name": &"cima",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3v0ji"]
+size = Vector2(17.564075, 26.56137)
+
+[node name="Player" type="Area2D" unique_id=1713263255]
+scale = Vector2(0.36, 0.36)
+collision_mask = 3
+script = ExtResource("1_fjrip")
+metadata/_edit_group_ = true
+
+[node name="Animacao" type="AnimatedSprite2D" parent="." unique_id=601226568]
+scale = Vector2(1.0051502, 1)
+sprite_frames = SubResource("SpriteFrames_2xxps")
+animation = &"baixo"
+
+[node name="Colisao" type="CollisionShape2D" parent="." unique_id=937288396]
+position = Vector2(3.5762787e-07, 0)
+scale = Vector2(5.5795703, 4.5931363)
+shape = SubResource("RectangleShape2D_3v0ji")
+
+[node name="AudioColisao" type="AudioStreamPlayer" parent="." unique_id=1580604179]
+stream = ExtResource("7_colide")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

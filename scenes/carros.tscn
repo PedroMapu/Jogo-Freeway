@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dh03d7pwfa5m2"]
+
+[ext_resource type="Script" uid="uid://d13ngjdqrnmyr" path="res://scenes/carros.gd" id="1_hlf8c"]
+[ext_resource type="Texture2D" uid="uid://ntpvc8g7h1qx" path="res://carros/coches (1).png" id="2_gqr31"]
+[ext_resource type="Texture2D" uid="uid://d34j5dkdh5b6x" path="res://carros/coches (2).png" id="3_8ydby"]
+[ext_resource type="Texture2D" uid="uid://b1fj8rhkwglog" path="res://carros/coches (3).png" id="4_0wp7e"]
+[ext_resource type="Texture2D" uid="uid://c7667sn2m8ebg" path="res://carros/coches (4).png" id="5_fcdvu"]
+[ext_resource type="Texture2D" uid="uid://dfwwos1tmnirk" path="res://carros/coches (5).png" id="6_jddth"]
+[ext_resource type="Texture2D" uid="uid://c0ssayyb2dbxu" path="res://carros/coches (6).png" id="7_f08yr"]
+[ext_resource type="Texture2D" uid="uid://j170dylaqf7o" path="res://carros/coches (8).png" id="8_hhpg3"]
+[ext_resource type="Texture2D" uid="uid://c5w2ydmpcnpr7" path="res://carros/coches (9).png" id="9_pmn3e"]
+[ext_resource type="Texture2D" uid="uid://mwypem0ludxn" path="res://carros/coches (10).png" id="10_qc34t"]
+[ext_resource type="Texture2D" uid="uid://mjbu0fahiqi0" path="res://carros/coches (11).png" id="11_5dvvi"]
+[ext_resource type="Texture2D" uid="uid://bkdftrt376e7s" path="res://carros/coches (12).png" id="12_yrm0w"]
+[ext_resource type="Texture2D" uid="uid://dldwy2lfg6b3a" path="res://carros/coches (13).png" id="13_qwr3q"]
+[ext_resource type="Texture2D" uid="uid://dk64osdec5gan" path="res://carros/coches (14).png" id="14_bcsad"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rxs28"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gqr31")
+}],
+"loop": 1,
+"name": &"carro1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8ydby")
+}],
+"loop": 1,
+"name": &"carro10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0wp7e")
+}],
+"loop": 1,
+"name": &"carro11",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fcdvu")
+}],
+"loop": 1,
+"name": &"carro12",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jddth")
+}],
+"loop": 1,
+"name": &"carro13",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_f08yr")
+}],
+"loop": 1,
+"name": &"carro2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_hhpg3")
+}],
+"loop": 1,
+"name": &"carro3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_pmn3e")
+}],
+"loop": 1,
+"name": &"carro4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_qc34t")
+}],
+"loop": 1,
+"name": &"carro5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_5dvvi")
+}],
+"loop": 1,
+"name": &"carro6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_yrm0w")
+}],
+"loop": 1,
+"name": &"carro7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_qwr3q")
+}],
+"loop": 1,
+"name": &"carro8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_bcsad")
+}],
+"loop": 1,
+"name": &"carro9",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t8w8n"]
+size = Vector2(3.1882944, 3.930942)
+
+[node name="Carros" type="RigidBody2D" unique_id=1856516919]
+collision_layer = 2
+collision_mask = 0
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_hlf8c")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="." unique_id=1335265326]
+rotation = 1.5707964
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_rxs28")
+animation = &"carro9"
+
+[node name="Colisao" type="CollisionShape2D" parent="." unique_id=973049403]
+position = Vector2(-2.163694e-06, 3.8146973e-06)
+rotation = 1.5707964
+scale = Vector2(10.664009, 12.210813)
+shape = SubResource("RectangleShape2D_t8w8n")
+
+[node name="Notificador" type="VisibleOnScreenNotifier2D" parent="." unique_id=73183122]
+
+[connection signal="screen_exited" from="Notificador" to="." method="_on_notificador_screen_exited"]

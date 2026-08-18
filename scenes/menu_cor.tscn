@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://dh8obwcqcm7pe"]
+
+[ext_resource type="FontFile" uid="uid://c5p0t0fea8m4m" path="res://PressStart2P-Regular.ttf" id="1_5ye5g"]
+[ext_resource type="AudioStream" uid="uid://bwg0wucbip5qs" path="res://sons/tema.wav" id="2_menu_music"]
+[ext_resource type="Texture2D" uid="uid://choquttbdabf2" path="res://wallpaperfreeway.png" id="3_jjwjs"]
+[ext_resource type="Texture2D" uid="uid://bl18pccb4wexe" path="res://galinha/baixo/sprite_0.png" id="4_8a5mq"]
+[ext_resource type="Shader" uid="uid://c5km1edyxjs5i" path="res://shaders/recolorir_penas.gdshader" id="5_penas"]
+[ext_resource type="Script" uid="uid://bkh0jy40a5cq8" path="res://scripts/menu_cor.gd" id="6_menu"]
+
+[sub_resource type="Theme" id="Theme_ujm71"]
+default_font = ExtResource("1_5ye5g")
+default_font_size = 16
+
+[sub_resource type="GDScript" id="GDScript_21w5s"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_branca"]
+shader = ExtResource("5_penas")
+shader_parameter/cor_clara = Color(1, 1, 1, 1)
+shader_parameter/cor_media = Color(0.839216, 0.839216, 0.839216, 1)
+shader_parameter/cor_escura = Color(0.545098, 0.545098, 0.545098, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_verde"]
+shader = ExtResource("5_penas")
+shader_parameter/cor_clara = Color(0.556863, 0.960784, 0.541176, 1)
+shader_parameter/cor_media = Color(0.262745, 0.690196, 0.278431, 1)
+shader_parameter/cor_escura = Color(0.121569, 0.419608, 0.164706, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rosa"]
+shader = ExtResource("5_penas")
+shader_parameter/cor_clara = Color(1, 0.623529, 0.784314, 1)
+shader_parameter/cor_media = Color(0.87451, 0.396078, 0.596078, 1)
+shader_parameter/cor_escura = Color(0.580392, 0.223529, 0.372549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_azul"]
+shader = ExtResource("5_penas")
+shader_parameter/cor_clara = Color(0.556863, 0.847059, 1, 1)
+shader_parameter/cor_media = Color(0.270588, 0.623529, 0.823529, 1)
+shader_parameter/cor_escura = Color(0.156863, 0.352941, 0.54902, 1)
+
+[node name="MenuCor" type="Control" unique_id=1421537025]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ujm71")
+script = ExtResource("6_menu")
+
+[node name="AudioMenu" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_menu_music")
+autoplay = true
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=797615584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_jjwjs")
+stretch_mode = 6
+
+[node name="Sombra" type="ColorRect" parent="." unique_id=277711699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=679426454]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro" unique_id=966446920]
+layout_mode = 2
+
+[node name="Margem" type="MarginContainer" parent="Centro/Painel" unique_id=640420233]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Centro/Painel/Margem" unique_id=227265213]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Margem/Coluna" unique_id=752179541]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ESCOLHA SUA GALINHA"
+horizontal_alignment = 1
+
+[node name="Opcoes" type="GridContainer" parent="Centro/Painel/Margem/Coluna" unique_id=448532985]
+layout_mode = 2
+columns = 2
+
+[node name="CartaoBranca" type="VBoxContainer" parent="Centro/Painel/Margem/Coluna/Opcoes" unique_id=1593357711]
+layout_mode = 2
+
+[node name="PreviewBranca" type="TextureRect" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoBranca" unique_id=473412750]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_branca")
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+texture = ExtResource("4_8a5mq")
+stretch_mode = 5
+
+[node name="BotaoBranca" type="Button" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoBranca" unique_id=512902985]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8875027, 0.8705271, 0.8664466, 1)
+text = "BRANCA"
+
+[node name="CartaoVerde" type="VBoxContainer" parent="Centro/Painel/Margem/Coluna/Opcoes" unique_id=1195906220]
+layout_mode = 2
+
+[node name="PreviewVerde" type="TextureRect" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoVerde" unique_id=632175747]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_verde")
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+texture = ExtResource("4_8a5mq")
+stretch_mode = 5
+
+[node name="BotaoVerde" type="Button" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoVerde" unique_id=59080599]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.9, 0.35, 1)
+text = "VERDE"
+
+[node name="CartaoRosa" type="VBoxContainer" parent="Centro/Painel/Margem/Coluna/Opcoes" unique_id=912981424]
+layout_mode = 2
+
+[node name="PreviewRosa" type="TextureRect" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoRosa" unique_id=1689990509]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_rosa")
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+texture = ExtResource("4_8a5mq")
+stretch_mode = 5
+
+[node name="BotaoRosa" type="Button" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoRosa" unique_id=661730952]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9946354, 0.52337664, 0.9809677, 1)
+text = "ROSA"
+
+[node name="CartaoAzul" type="VBoxContainer" parent="Centro/Painel/Margem/Coluna/Opcoes" unique_id=1962057197]
+layout_mode = 2
+
+[node name="PreviewAzul" type="TextureRect" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoAzul" unique_id=985784457]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_azul")
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+texture = ExtResource("4_8a5mq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BotaoAzul" type="Button" parent="Centro/Painel/Margem/Coluna/Opcoes/CartaoAzul" unique_id=198937054]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14191428, 0.90383476, 0.86747265, 1)
+text = "AZUL"
+
+[node name="SelecaoAtual" type="Label" parent="Centro/Painel/Margem/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SELECIONADA: BRANCA"
+horizontal_alignment = 1
+
+[node name="BotaoJogar" type="Button" parent="Centro/Painel/Margem/Coluna" unique_id=1890713774]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.9411765, 0.43137255, 1)
+theme_override_colors/font_hover_color = Color(0.80044526, 0.04128085, 0.3429792, 1)
+text = "JOGAR"

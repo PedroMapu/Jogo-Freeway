@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://crpc5h3uix27x"]
+
+[ext_resource type="Script" uid="uid://bqwtovpw8tki0" path="res://scenes/main.gd" id="1_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://choquttbdabf2" path="res://wallpaperfreeway.png" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://dml6v55xhvqgn" path="res://scenes/player.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bo47bqitdbbed" path="res://scenes/linha_chegada.tscn" id="3_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://vmwnx2l3aykw" path="res://sons/stickerbush_symphony.mp3" id="5_tipki"]
+[ext_resource type="AudioStream" uid="uid://ubxdolft0r3s" path="res://sons/liecio-collect-points-190037.mp3" id="6_85g3d"]
+[ext_resource type="AudioStream" uid="uid://cupdrwehqlq7o" path="res://sons/ayrton-senna-tema-da-vitoria.mp3" id="7_tipki"]
+[ext_resource type="PackedScene" uid="uid://dlvwkfi8i08sr" path="res://scenes/hud.tscn" id="8_tipki"]
+
+[node name="Main" type="Node2D" unique_id=615888648]
+script = ExtResource("1_o6xl0")
+
+[node name="Pista" type="Sprite2D" parent="." unique_id=442715815]
+scale = Vector2(1.0001286, 0.9966993)
+texture = ExtResource("1_sugp2")
+centered = false
+
+[node name="Player" parent="." unique_id=1713263255 instance=ExtResource("2_jyhfs")]
+position = Vector2(640, 690)
+scale = Vector2(0.35, 0.35)
+
+[node name="LinhaChegada" parent="." unique_id=215231034 instance=ExtResource("3_tbgi4")]
+
+[node name="TimerCarrosRapido" type="Timer" parent="." unique_id=1294334798]
+wait_time = 0.3
+autostart = true
+
+[node name="TimerCarrosLento" type="Timer" parent="." unique_id=950914351]
+wait_time = 0.5
+autostart = true
+
+[node name="AudioTema" type="AudioStreamPlayer" parent="." unique_id=1253288274]
+stream = ExtResource("5_tipki")
+
+[node name="AudioPonto" type="AudioStreamPlayer" parent="." unique_id=1322792116]
+stream = ExtResource("6_85g3d")
+
+[node name="AudioVitoria" type="AudioStreamPlayer" parent="." unique_id=1560573259]
+stream = ExtResource("7_tipki")
+
+[node name="HUD" parent="." unique_id=552918280 instance=ExtResource("8_tipki")]
+
+[connection signal="perdeu_ponto" from="Player" to="." method="_on_player_perdeu_ponto"]
+[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[connection signal="timeout" from="TimerCarrosRapido" to="." method="_on_timer_carros_rapido_timeout"]
+[connection signal="timeout" from="TimerCarrosLento" to="." method="_on_timer_carros_lento_timeout"]
+[connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]
