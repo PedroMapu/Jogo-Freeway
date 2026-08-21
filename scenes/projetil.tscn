@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bgfmbwgwxchrp"]
+
+[ext_resource type="Script" uid="uid://db6ogyuwqmhj3" path="res://scenes/projetil.gd" id="1_5iet8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rxs28"]
+radius = 16.0
+
+[node name="Projetil" type="Area2D" unique_id=565919725]
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+script = ExtResource("1_5iet8")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1326056897]
+scale = Vector2(0.5, 0.5)
+
+[node name="Colisao" type="CollisionShape2D" parent="." unique_id=2120676431]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_rxs28")
+
+[node name="TempoVida" type="Timer" parent="." unique_id=1699545019]
+wait_time = 1.7999999999999998
+one_shot = true
+autostart = true
+
+[node name="Notificador" type="VisibleOnScreenNotifier2D" parent="." unique_id=898469772]

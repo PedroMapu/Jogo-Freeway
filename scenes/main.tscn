@@ -4,10 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://choquttbdabf2" path="res://wallpaperfreeway.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dml6v55xhvqgn" path="res://scenes/player.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://bo47bqitdbbed" path="res://scenes/linha_chegada.tscn" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://du1nk82a0oah7" path="res://projeteis/ovo.png" id="4_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://vmwnx2l3aykw" path="res://sons/stickerbush_symphony.mp3" id="5_tipki"]
 [ext_resource type="AudioStream" uid="uid://ubxdolft0r3s" path="res://sons/liecio-collect-points-190037.mp3" id="6_85g3d"]
 [ext_resource type="AudioStream" uid="uid://cupdrwehqlq7o" path="res://sons/ayrton-senna-tema-da-vitoria.mp3" id="7_tipki"]
 [ext_resource type="PackedScene" uid="uid://dlvwkfi8i08sr" path="res://scenes/hud.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://bbbdhvvu3w3ot" path="res://scenes/player_2.tscn" id="9_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bx0sny1uppvdl" path="res://projeteis/uva.png" id="11_eb6dy"]
 
 [node name="Main" type="Node2D" unique_id=615888648]
 script = ExtResource("1_o6xl0")
@@ -18,8 +21,10 @@ texture = ExtResource("1_sugp2")
 centered = false
 
 [node name="Player" parent="." unique_id=1713263255 instance=ExtResource("2_jyhfs")]
-position = Vector2(640, 690)
-scale = Vector2(0.35, 0.35)
+position = Vector2(560, 690)
+linear_damp = 6.0
+textura_projetil = ExtResource("4_ya4ey")
+forca_impacto = 900.0
 
 [node name="LinhaChegada" parent="." unique_id=215231034 instance=ExtResource("3_tbgi4")]
 
@@ -42,8 +47,12 @@ stream = ExtResource("7_tipki")
 
 [node name="HUD" parent="." unique_id=552918280 instance=ExtResource("8_tipki")]
 
-[connection signal="perdeu_ponto" from="Player" to="." method="_on_player_perdeu_ponto"]
-[connection signal="pontua" from="Player" to="." method="_on_player_pontua"]
+[node name="Player2" parent="." unique_id=2106548197 instance=ExtResource("9_85g3d")]
+position = Vector2(720, 690)
+linear_damp = 6.0
+textura_projetil = ExtResource("11_eb6dy")
+forca_impacto = 900.0
+
 [connection signal="timeout" from="TimerCarrosRapido" to="." method="_on_timer_carros_rapido_timeout"]
 [connection signal="timeout" from="TimerCarrosLento" to="." method="_on_timer_carros_lento_timeout"]
 [connection signal="reinicia" from="HUD" to="." method="_on_hud_reinicia"]

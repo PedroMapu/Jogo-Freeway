@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bbbdhvvu3w3ot"]
+
+[ext_resource type="Texture2D" uid="uid://cltv31awmq45f" path="res://fox/baixo/sprite_0.png" id="1_hkoe6"]
+[ext_resource type="Script" uid="uid://byatthj7n3s0" path="res://scenes/player.gd" id="1_ne6jw"]
+[ext_resource type="Texture2D" uid="uid://blnvo3vdy6ihb" path="res://fox/baixo/sprite_1.png" id="2_ne6jw"]
+[ext_resource type="Texture2D" uid="uid://dygfrf8jw5nvk" path="res://fox/baixo/sprite_2.png" id="3_b2c7a"]
+[ext_resource type="Texture2D" uid="uid://bu8lost5ydmsh" path="res://fox/cima/sprite_0.png" id="4_x4ukj"]
+[ext_resource type="Texture2D" uid="uid://d1l4sx7kjuw2x" path="res://fox/cima/sprite_1.png" id="5_t4bc4"]
+[ext_resource type="Texture2D" uid="uid://ckr7rlrxpojwh" path="res://fox/cima/sprite_2.png" id="6_wtgcc"]
+[ext_resource type="AudioStream" uid="uid://cmgc1eaech7ia" path="res://sons/colide.wav" id="7_jbo5h"]
+[ext_resource type="AudioStream" uid="uid://0ipyl2l1sb13" path="res://sons/raposa_acertada.wav" id="8_60kbs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rxs28"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hkoe6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ne6jw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_b2c7a")
+}],
+"loop": 1,
+"name": &"baixo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_x4ukj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t4bc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wtgcc")
+}],
+"loop": 1,
+"name": &"cima",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smehm"]
+size = Vector2(30, 42)
+
+[node name="Player2" type="RigidBody2D" unique_id=2106548197]
+collision_layer = 8
+collision_mask = 7
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 8.0
+script = ExtResource("1_ne6jw")
+player_id = 2
+usar_cor_galinha = false
+input_up = &"p2_up"
+input_down = &"p2_down"
+input_left = &"p2_left"
+input_right = &"p2_right"
+input_shoot = &"p2_shoot"
+
+[node name="Animacao" type="AnimatedSprite2D" parent="." unique_id=1822608437]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_rxs28")
+animation = &"baixo"
+frame_progress = 0.9878504
+
+[node name="Colisao" type="CollisionShape2D" parent="." unique_id=1191718045]
+position = Vector2(-2, 1)
+scale = Vector2(0.99811745, 1.0029672)
+shape = SubResource("RectangleShape2D_smehm")
+
+[node name="AudioColisao" type="AudioStreamPlayer" parent="." unique_id=824791608]
+stream = ExtResource("7_jbo5h")
+
+[node name="AudioAcerto" type="AudioStreamPlayer" parent="." unique_id=1777236900]
+stream = ExtResource("8_60kbs")
