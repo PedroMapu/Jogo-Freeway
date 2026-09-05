@@ -1,5 +1,7 @@
 extends Control
 
+signal voltar_partida
+
 const CENA_JOGO := "res://scenes/main.tscn"
 const TEXTURA_GALINHA: Texture2D = preload(
 	"res://galinha/baixo/sprite_0.png"
@@ -36,12 +38,14 @@ enum Etapa {
 @onready var botao_voltar: Button = %BotaoVoltar
 @onready var botao_creditos: Button = %BotaoCreditos
 @onready var botao_confirmar: Button = %BotaoConfirmar
+@onready var botao_sair: Button = %BotaoSair
 @onready var dica: Label = %Dica
 @onready var audio_menu: AudioStreamPlayer = %AudioMenu
 @onready var painel_creditos: Control = %PainelCreditos
 @onready var botao_fechar_creditos: Button = %BotaoFecharCreditos
 
 var etapa: int = Etapa.MODO
+var aberto_durante_partida := false
 var modo_temporario: int = ConfiguracaoJogo.ModoJogo.SINGLE_PLAYER
 var personagem_temporario: int = ConfiguracaoJogo.Personagem.GALINHA
 var cor_galinha_temporaria: StringName = &"branca"
@@ -64,6 +68,7 @@ func _ready() -> void:
 	botao_voltar.pressed.connect(_voltar)
 	botao_creditos.pressed.connect(_abrir_creditos)
 	botao_confirmar.pressed.connect(_confirmar)
+	botao_sair.pressed.connect(_sair_do_jogo)
 	botao_fechar_creditos.pressed.connect(_fechar_creditos)
 	painel_creditos.hide()
 	_mostrar_etapa(Etapa.MODO)
@@ -76,7 +81,11 @@ func _reiniciar_musica_menu() -> void:
 func _mostrar_etapa(nova_etapa: int) -> void:
 	etapa = nova_etapa
 	_limpar_conteudo()
-	botao_voltar.visible = etapa != Etapa.MODO
+	botao_voltar.visible = etapa != Etapa.MODO or aberto_durante_partida
+	botao_voltar.text = (
+		"VOLTAR AO JOGO" if etapa == Etapa.MODO and aberto_durante_partida
+		else "VOLTAR"
+	)
 
 	match etapa:
 		Etapa.MODO:
@@ -271,6 +280,9 @@ func _confirmar() -> void:
 
 func _voltar() -> void:
 	match etapa:
+		Etapa.MODO:
+			if aberto_durante_partida:
+				voltar_partida.emit()
 		Etapa.PERSONAGEM:
 			_mostrar_etapa(Etapa.MODO)
 		Etapa.COR_GALINHA:
@@ -295,6 +307,10 @@ func _fechar_creditos() -> void:
 	_focar_opcao_atual()
 
 
+func _sair_do_jogo() -> void:
+	get_tree().quit()
+
+
 func _iniciar_jogo() -> void:
 	ConfiguracaoJogo.configurar_partida(
 		modo_temporario,
@@ -303,9 +319,12 @@ func _iniciar_jogo() -> void:
 		cor_raposa_temporaria
 	)
 
-	var erro := get_tree().change_scene_to_file(CENA_JOGO)
+	var arvore := get_tree()
+	var erro := arvore.change_scene_to_file(CENA_JOGO)
 	if erro != OK:
 		push_error("Não foi possível abrir: " + CENA_JOGO)
+	else:
+		arvore.paused = false
 
 
 func _limpar_conteudo() -> void:
@@ -318,6 +337,8 @@ func _limpar_conteudo() -> void:
 
 
 func _focar_opcao_atual() -> void:
+	if not is_inside_tree() or not can_process():
+		return
 	if botoes.has(opcao_atual):
 		var botao: Button = botoes[opcao_atual]
 		botao.grab_focus()

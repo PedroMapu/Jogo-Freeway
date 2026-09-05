@@ -3,11 +3,14 @@ extends RigidBody2D
 const CENA_PROJETIL: PackedScene = preload(
 	"res://scenes/projetil.tscn"
 )
+const VIDAS_MAXIMAS := 3
+const TEMPO_RENASCIMENTO := 3.0
 
 signal pontua
 signal perdeu_ponto
 signal pontuou(id_jogador: int)
 signal atropelado(id_jogador: int)
+signal vidas_alteradas(id_jogador: int, vidas: int, segundos_para_voltar: int)
 
 @export_category("Jogador")
 @export_range(1, 2) var player_id: int = 1
@@ -23,9 +26,9 @@ signal atropelado(id_jogador: int)
 
 @export_category("Ataque")
 @export var textura_projetil: Texture2D
-@export var intervalo_disparo: float = 0.75
+@export var intervalo_disparo: float = 0.35
 @export var velocidade_projetil: float = 650.0
-@export var forca_impacto: float = 500.0
+@export var forca_impacto: float = 800.0
 
 @onready var animacao: AnimatedSprite2D = $Animacao
 @onready var audio_colisao: AudioStreamPlayer = $AudioColisao
@@ -40,12 +43,20 @@ var reinicio_pendente := false
 var tempo_bloqueio := 0.0
 var impulso_pendente := Vector2.ZERO
 var pode_atirar := true
+var vidas := VIDAS_MAXIMAS
+var morto := false
+var tempo_para_renascer := 0.0
+var partida_encerrada := false
+var camada_colisao_original: int
+var mascara_colisao_original: int
 
 
 func _ready() -> void:
 	add_to_group("jogadores")
 	screen_size = get_viewport_rect().size
 	posicao_inicial = global_position
+	camada_colisao_original = collision_layer
+	mascara_colisao_original = collision_mask
 
 	if usar_cor_galinha:
 		animacao.material = ConfiguracaoJogo.criar_material_galinha(
@@ -58,6 +69,18 @@ func _ready() -> void:
 
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
+
+
+func _physics_process(delta: float) -> void:
+	if not morto or partida_encerrada:
+		return
+
+	var segundos_anteriores := ceili(tempo_para_renascer)
+	tempo_para_renascer = maxf(tempo_para_renascer - delta, 0.0)
+	if tempo_para_renascer <= 0.0:
+		_renascer.call_deferred()
+	elif ceili(tempo_para_renascer) != segundos_anteriores:
+		_notificar_vidas()
 
 
 func _integrate_forces(
@@ -162,10 +185,7 @@ func _atirar() -> void:
 	var projetil = CENA_PROJETIL.instantiate()
 	get_tree().current_scene.add_child(projetil)
 
-	projetil.global_position = (
-		global_position
-		+ ultima_direcao * 30.0
-	)
+	projetil.global_position = global_position
 
 	var id_alvo := 2 if player_id == 1 else 1
 
@@ -177,6 +197,7 @@ func _atirar() -> void:
 		velocidade_projetil,
 		forca_impacto
 	)
+	projetil.global_position += projetil.direcao * 30.0
 
 	get_tree().create_timer(
 		intervalo_disparo
@@ -190,6 +211,8 @@ func _liberar_disparo() -> void:
 func _on_body_entered(
 	body: Node
 ) -> void:
+	if not controle_ativo:
+		return
 	if body.name == "LinhaChegada":
 		pontuou.emit(player_id)
 		if controle_ativo:
@@ -217,21 +240,74 @@ func receber_impacto(
 	if not controle_ativo:
 		return
 
+	audio_acerto.play()
+	if ConfiguracaoJogo.eh_multiplayer():
+		vidas -= 1
+		if vidas == 0:
+			_morrer()
+			return
+		_notificar_vidas()
+
 	impulso_pendente = (
 		direcao.normalized()
 		* forca
 	)
 
 	tempo_bloqueio = 0.3
-	audio_acerto.play()
 	sleeping = false
 
 
+func _morrer() -> void:
+	morto = true
+	controle_ativo = false
+	pode_atirar = false
+	reinicio_pendente = false
+	impulso_pendente = Vector2.ZERO
+	tempo_bloqueio = 0.0
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	animacao.stop()
+	hide()
+	set_deferred("freeze", true)
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
+	tempo_para_renascer = TEMPO_RENASCIMENTO
+	_notificar_vidas()
+
+
+func _renascer() -> void:
+	if not morto or partida_encerrada:
+		return
+	global_position = posicao_inicial
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	impulso_pendente = Vector2.ZERO
+	tempo_bloqueio = 0.0
+	tempo_para_renascer = 0.0
+	vidas = VIDAS_MAXIMAS
+	morto = false
+	controle_ativo = true
+	pode_atirar = true
+	collision_layer = camada_colisao_original
+	collision_mask = mascara_colisao_original
+	freeze = false
+	sleeping = false
+	show()
+	_notificar_vidas()
+
+
+func _notificar_vidas() -> void:
+	vidas_alteradas.emit(player_id, vidas, ceili(tempo_para_renascer))
+
+
 func encerrar_partida() -> void:
+	partida_encerrada = true
+	tempo_para_renascer = 0.0
 	controle_ativo = false
 	linear_velocity = Vector2.ZERO
 	animacao.stop()
 	freeze = true
+	_notificar_vidas()
 
 
 func aplicar_cor(

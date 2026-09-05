@@ -24,6 +24,7 @@ centered = false
 position = Vector2(560, 690)
 linear_damp = 6.0
 textura_projetil = ExtResource("4_ya4ey")
+velocidade_projetil = 650.0
 forca_impacto = 900.0
 
 [node name="LinhaChegada" parent="." unique_id=215231034 instance=ExtResource("3_tbgi4")]

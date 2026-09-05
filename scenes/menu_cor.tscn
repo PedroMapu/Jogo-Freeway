@@ -143,6 +143,13 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 1, 0.55, 1)
 text = "CONTINUAR"
 
+[node name="BotaoSair" type="Button" parent="Centro/Painel/Margem/Coluna/Rodape"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 58)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.4, 1)
+text = "SAIR DO JOGO"
+
 [node name="Dica" type="Label" parent="Centro/Painel/Margem/Coluna"]
 unique_name_in_owner = true
 layout_mode = 2

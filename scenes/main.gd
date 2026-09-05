@@ -15,6 +15,7 @@ var pontos_galinha := 0
 var pontos_raposa := 0
 var partida_encerrada := false
 var jogadores: Dictionary = {}
+var camada_menu: CanvasLayer
 
 @onready var galinha = $Player
 @onready var raposa = $Player2
@@ -68,6 +69,9 @@ func _registrar_jogador(jogador) -> void:
 	jogadores[jogador.player_id] = jogador
 	if not jogador.pontuou.is_connected(_on_jogador_pontuou):
 		jogador.pontuou.connect(_on_jogador_pontuou)
+	if not jogador.vidas_alteradas.is_connected(hud.atualizar_vidas):
+		jogador.vidas_alteradas.connect(hud.atualizar_vidas)
+	hud.atualizar_vidas(jogador.player_id, jogador.vidas, 0)
 
 
 func _reiniciar_musica_jogo() -> void:
@@ -78,7 +82,32 @@ func _reiniciar_musica_jogo() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_M:
-			get_tree().change_scene_to_file(CENA_MENU)
+			_abrir_menu()
+			get_viewport().set_input_as_handled()
+
+
+func _abrir_menu() -> void:
+	if is_instance_valid(camada_menu):
+		return
+
+	var menu = load(CENA_MENU).instantiate()
+	menu.aberto_durante_partida = true
+	menu.voltar_partida.connect(_retomar_partida)
+
+	camada_menu = CanvasLayer.new()
+	camada_menu.layer = hud.layer + 1
+	camada_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	get_tree().paused = true
+	add_child(camada_menu)
+	camada_menu.add_child(menu)
+
+
+func _retomar_partida() -> void:
+	camada_menu.queue_free()
+	camada_menu = null
+	get_tree().paused = false
+	if partida_encerrada:
+		hud.botao_reiniciar.grab_focus()
 
 
 func _on_timer_carros_rapido_timeout() -> void:
